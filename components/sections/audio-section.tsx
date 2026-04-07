@@ -47,21 +47,29 @@ const audioTestimonials: AudioTestimonial[] = [
 function AudioPlayer({ testimonial }: { testimonial: AudioTestimonial }) {
   const [isPlaying, setIsPlaying] = useState(false)
   const [progress, setProgress] = useState(0)
+  const [hasError, setHasError] = useState(false)
+  const [isLoaded, setIsLoaded] = useState(false)
   const audioRef = useRef<HTMLAudioElement>(null)
 
-  const togglePlay = () => {
-    if (audioRef.current) {
+  const togglePlay = async () => {
+    if (!audioRef.current || hasError) return
+    
+    try {
       if (isPlaying) {
         audioRef.current.pause()
+        setIsPlaying(false)
       } else {
-        audioRef.current.play()
+        await audioRef.current.play()
+        setIsPlaying(true)
       }
-      setIsPlaying(!isPlaying)
+    } catch {
+      setHasError(true)
+      setIsPlaying(false)
     }
   }
 
   const handleTimeUpdate = () => {
-    if (audioRef.current) {
+    if (audioRef.current && audioRef.current.duration) {
       const current = audioRef.current.currentTime
       const duration = audioRef.current.duration
       setProgress((current / duration) * 100)
@@ -73,6 +81,15 @@ function AudioPlayer({ testimonial }: { testimonial: AudioTestimonial }) {
     setProgress(0)
   }
 
+  const handleError = () => {
+    setHasError(true)
+    setIsPlaying(false)
+  }
+
+  const handleCanPlay = () => {
+    setIsLoaded(true)
+  }
+
   return (
     <div className="group rounded-2xl border border-border/60 bg-card p-6 transition-all hover:border-border hover:shadow-md">
       <audio
@@ -80,7 +97,9 @@ function AudioPlayer({ testimonial }: { testimonial: AudioTestimonial }) {
         src={testimonial.audioUrl}
         onTimeUpdate={handleTimeUpdate}
         onEnded={handleEnded}
-        preload="metadata"
+        onError={handleError}
+        onCanPlay={handleCanPlay}
+        preload="none"
       />
       
       <div className="mb-4 flex items-start justify-between">
@@ -100,7 +119,9 @@ function AudioPlayer({ testimonial }: { testimonial: AudioTestimonial }) {
           variant="outline"
           size="icon"
           onClick={togglePlay}
-          className="h-12 w-12 shrink-0 rounded-full border-border/60 transition-all hover:border-accent hover:bg-accent/10"
+          disabled={hasError}
+          className="h-12 w-12 shrink-0 rounded-full border-border/60 transition-all hover:border-accent hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-50"
+          title={hasError ? "Audio file not available" : isPlaying ? "Pause" : "Play"}
         >
           {isPlaying ? (
             <Pause className="h-5 w-5 text-accent" />
@@ -120,6 +141,12 @@ function AudioPlayer({ testimonial }: { testimonial: AudioTestimonial }) {
 
         <Volume2 className="h-4 w-4 shrink-0 text-muted-foreground" />
       </div>
+
+      {hasError && (
+        <p className="mb-2 text-xs text-muted-foreground/70">
+          Audio file not yet added
+        </p>
+      )}
 
       {testimonial.transcript && (
         <p className="text-sm leading-relaxed text-muted-foreground line-clamp-2">
