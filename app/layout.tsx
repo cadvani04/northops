@@ -7,8 +7,8 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'TS Case Study | NorthOps Operations System',
-  description: 'How TS improved inventory, job tracking, and operational visibility with a custom NorthOps operations system.',
+  title: 'Total Fire Case Study | NorthOps Operations System',
+  description: 'How Total Fire improved inventory, job tracking, and operational visibility with a custom NorthOps operations system.',
   generator: 'v0.app',
   icons: {
     icon: [

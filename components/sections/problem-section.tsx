@@ -37,7 +37,7 @@ export function ProblemSection() {
             The operational bottlenecks
           </h2>
           <p className="mb-12 text-muted-foreground md:text-lg">
-            Before the system, TS faced these challenges daily
+            Before the system, Total Fire faced these challenges daily
           </p>
         </div>
 

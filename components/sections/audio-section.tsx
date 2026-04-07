@@ -19,7 +19,7 @@ const audioTestimonials: AudioTestimonial[] = [
     id: "1",
     title: "From chaos to clarity",
     speaker: "Operations Manager",
-    role: "TS",
+    role: "Total Fire",
     duration: "2:34",
     audioUrl: "/audio/testimonial-1.mp3",
     transcript: "Before the system, we were juggling spreadsheets, phone calls, and paper trails. Now everything is in one place..."
@@ -28,7 +28,7 @@ const audioTestimonials: AudioTestimonial[] = [
     id: "2",
     title: "Inventory finally makes sense",
     speaker: "Warehouse Lead",
-    role: "TS",
+    role: "Total Fire",
     duration: "1:48",
     audioUrl: "/audio/testimonial-2.mp3",
     transcript: "I used to spend hours tracking down equipment. Now I can see exactly what we have, where it is, and when it was last serviced..."
@@ -37,7 +37,7 @@ const audioTestimonials: AudioTestimonial[] = [
     id: "3",
     title: "Techs love the mobile experience",
     speaker: "Field Supervisor",
-    role: "TS",
+    role: "Total Fire",
     duration: "2:12",
     audioUrl: "/audio/testimonial-3.mp3",
     transcript: "The guys in the field were skeptical at first, but once they saw how easy it was to log jobs and access info on their phones..."
@@ -169,7 +169,7 @@ export function AudioSection() {
             In their own words
           </h2>
           <p className="text-lg leading-relaxed text-muted-foreground">
-            Listen to how the operations team at TS describes the transformation.
+            Listen to how the operations team at Total Fire describes the transformation.
           </p>
         </div>
 
