@@ -5,7 +5,7 @@ export function Footer() {
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div className="flex items-center gap-2">
             <img 
-              src="/images/northops-logo.png" 
+              src="/images/northops-logo-v2.png" 
               alt="NorthOps" 
               className="h-16 w-auto md:h-20"
             />

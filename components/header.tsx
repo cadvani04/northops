@@ -12,7 +12,7 @@ export function Header() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         <a href="#" className="flex items-center gap-2">
           <img 
-            src="/images/northops-logo.png" 
+            src="/images/northops-logo-v2.png" 
             alt="NorthOps" 
             className="h-16 w-auto md:h-20"
           />
