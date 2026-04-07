@@ -48,7 +48,6 @@ function AudioPlayer({ testimonial }: { testimonial: AudioTestimonial }) {
   const [isPlaying, setIsPlaying] = useState(false)
   const [progress, setProgress] = useState(0)
   const [hasError, setHasError] = useState(false)
-  const [isLoaded, setIsLoaded] = useState(false)
   const audioRef = useRef<HTMLAudioElement>(null)
 
   const togglePlay = async () => {
@@ -86,10 +85,6 @@ function AudioPlayer({ testimonial }: { testimonial: AudioTestimonial }) {
     setIsPlaying(false)
   }
 
-  const handleCanPlay = () => {
-    setIsLoaded(true)
-  }
-
   return (
     <div className="group rounded-2xl border border-border/60 bg-card p-6 transition-all hover:border-border hover:shadow-md">
       <audio
@@ -98,7 +93,6 @@ function AudioPlayer({ testimonial }: { testimonial: AudioTestimonial }) {
         onTimeUpdate={handleTimeUpdate}
         onEnded={handleEnded}
         onError={handleError}
-        onCanPlay={handleCanPlay}
         preload="none"
       />
       
