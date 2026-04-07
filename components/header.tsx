@@ -14,7 +14,7 @@ export function Header() {
           <img 
             src="/images/northops-logo.png" 
             alt="NorthOps" 
-            className="h-10 w-auto"
+            className="h-16 w-auto md:h-20"
           />
         </a>
 
