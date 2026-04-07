@@ -11,10 +11,11 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80 first:rounded-t-2xl md:first:rounded-t-3xl">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         <a href="#" className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary">
-            <span className="text-sm font-bold text-primary-foreground">TF</span>
-          </div>
-          <span className="font-semibold text-foreground">Total Fire</span>
+          <img 
+            src="/images/northops-logo.png" 
+            alt="NorthOps" 
+            className="h-10 w-auto"
+          />
         </a>
 
         <nav className="hidden items-center gap-8 md:flex">
