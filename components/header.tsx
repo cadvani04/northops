@@ -34,11 +34,15 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <Button variant="ghost" size="sm">
-            View Demo
+          <Button variant="ghost" size="sm" asChild>
+            <a href="https://calendly.com/advanicurran/30min" target="_blank" rel="noopener noreferrer">
+              View Demo
+            </a>
           </Button>
-          <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
-            Book a Walkthrough
+          <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90" asChild>
+            <a href="https://calendly.com/advanicurran/30min" target="_blank" rel="noopener noreferrer">
+              Book a Walkthrough
+            </a>
           </Button>
         </div>
 
@@ -67,11 +71,15 @@ export function Header() {
               Approach
             </a>
             <div className="flex flex-col gap-2 pt-4">
-              <Button variant="outline" size="sm" className="w-full">
-                View Demo
+              <Button variant="outline" size="sm" className="w-full" asChild>
+                <a href="https://calendly.com/advanicurran/30min" target="_blank" rel="noopener noreferrer">
+                  View Demo
+                </a>
               </Button>
-              <Button size="sm" className="w-full bg-primary text-primary-foreground">
-                Book a Walkthrough
+              <Button size="sm" className="w-full bg-primary text-primary-foreground" asChild>
+                <a href="https://calendly.com/advanicurran/30min" target="_blank" rel="noopener noreferrer">
+                  Book a Walkthrough
+                </a>
               </Button>
             </div>
           </nav>

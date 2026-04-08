@@ -14,13 +14,17 @@ export function CtaSection() {
           </p>
 
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Button size="lg" className="gap-2 bg-primary px-8 text-primary-foreground hover:bg-primary/90">
-              Book a Walkthrough
-              <ArrowRight className="h-4 w-4" />
+            <Button size="lg" className="gap-2 bg-primary px-8 text-primary-foreground hover:bg-primary/90" asChild>
+              <a href="https://calendly.com/advanicurran/30min" target="_blank" rel="noopener noreferrer">
+                Book a Walkthrough
+                <ArrowRight className="h-4 w-4" />
+              </a>
             </Button>
-            <Button variant="outline" size="lg" className="gap-2 px-8">
-              <Play className="h-4 w-4" />
-              Request Demo
+            <Button variant="outline" size="lg" className="gap-2 px-8" asChild>
+              <a href="https://calendly.com/advanicurran/30min" target="_blank" rel="noopener noreferrer">
+                <Play className="h-4 w-4" />
+                Request Demo
+              </a>
             </Button>
           </div>
 
