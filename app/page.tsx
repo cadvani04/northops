@@ -1,4 +1,5 @@
 import { HeroSection } from "@/components/sections/hero-section"
+import { OriginStorySection } from "@/components/sections/origin-story-section"
 import { ProblemSection } from "@/components/sections/problem-section"
 import { SolutionSection } from "@/components/sections/solution-section"
 import { ImpactSection } from "@/components/sections/impact-section"
@@ -17,6 +18,7 @@ export default function CaseStudyPage() {
         <Header />
         <main>
           <HeroSection />
+          <OriginStorySection />
           <ProblemSection />
           <SolutionSection />
           <ImpactSection />
