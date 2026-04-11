@@ -62,51 +62,60 @@ export function ImplementationSection() {
 
             {/* Right: Visual */}
             <div className={`relative transition-all delay-300 duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
-              <div className="relative rounded-2xl border border-border bg-background p-6 shadow-xl">
-                {/* Generic template */}
-                <div className="mb-4 flex items-center gap-3 opacity-40">
-                  <div className="h-10 w-10 rounded-lg bg-muted" />
-                  <div className="space-y-1">
-                    <div className="h-3 w-24 rounded bg-muted" />
-                    <div className="h-2 w-16 rounded bg-muted/70" />
+              <div className="relative rounded-2xl border border-border bg-secondary/50 p-6 shadow-xl">
+                {/* Before: Generic SaaS */}
+                <div className="mb-6">
+                  <div className="mb-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">Before</div>
+                  <div className="rounded-xl border border-border bg-muted/30 p-4 opacity-60">
+                    <div className="mb-3 flex items-center gap-3">
+                      <div className="h-8 w-8 rounded-md bg-muted" />
+                      <div className="space-y-1.5">
+                        <div className="h-2.5 w-20 rounded bg-muted" />
+                        <div className="h-2 w-14 rounded bg-muted/70" />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2">
+                      <div className="h-8 rounded bg-muted/50" />
+                      <div className="h-8 rounded bg-muted/50" />
+                      <div className="h-8 rounded bg-muted/50" />
+                    </div>
                   </div>
                 </div>
                 
                 {/* Arrow */}
-                <div className="flex justify-center py-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10">
-                    <ArrowRight className="h-5 w-5 rotate-90 text-accent" />
+                <div className="flex justify-center py-2">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/20">
+                    <ArrowRight className="h-4 w-4 rotate-90 text-accent" />
                   </div>
                 </div>
                 
-                {/* Customized result */}
-                <div className="rounded-xl border-2 border-accent bg-accent/5 p-4">
-                  <div className="mb-3 flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent">
-                      <span className="text-sm font-bold text-accent-foreground">TF</span>
-                    </div>
-                    <div>
-                      <div className="font-semibold text-foreground">Total Fire Ops</div>
-                      <div className="text-xs text-muted-foreground">Custom Dashboard</div>
-                    </div>
-                  </div>
-                  
-                  <div className="grid grid-cols-3 gap-2">
-                    {["Jobs", "Inventory", "POs"].map((label) => (
-                      <div key={label} className="rounded-lg bg-card p-2 text-center">
-                        <div className="text-xs text-muted-foreground">{label}</div>
-                        <div className="font-bold text-foreground">{Math.floor(Math.random() * 50) + 10}</div>
+                {/* After: Customized */}
+                <div className="mt-4">
+                  <div className="mb-2 text-xs font-medium uppercase tracking-wider text-accent">After</div>
+                  <div className="rounded-xl border-2 border-accent/50 bg-card p-4 shadow-md">
+                    <div className="mb-3 flex items-center gap-3">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-md bg-accent">
+                        <span className="text-xs font-bold text-accent-foreground">TF</span>
                       </div>
-                    ))}
+                      <div>
+                        <div className="text-sm font-semibold text-foreground">Total Fire Ops</div>
+                        <div className="text-xs text-muted-foreground">Custom Dashboard</div>
+                      </div>
+                    </div>
+                    
+                    <div className="grid grid-cols-3 gap-2">
+                      {[
+                        { label: "Jobs", value: "24" },
+                        { label: "Inventory", value: "156" },
+                        { label: "POs", value: "8" }
+                      ].map((item) => (
+                        <div key={item.label} className="rounded-lg bg-secondary p-2 text-center">
+                          <div className="text-xs text-muted-foreground">{item.label}</div>
+                          <div className="text-sm font-bold text-foreground">{item.value}</div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
-                
-                {/* Floating labels */}
-                <div className="absolute -left-3 top-1/4 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium shadow-lg">
-                  Generic Template
-                </div>
-                <div className="absolute -right-3 bottom-1/4 rounded-lg border border-accent bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent shadow-lg">
-                  Your System
                 </div>
               </div>
             </div>
