@@ -1,15 +1,11 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Play, Pause, Volume2, VolumeX, Maximize } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Play } from "lucide-react"
 
 export function VideoDemoSection() {
   const [isVisible, setIsVisible] = useState(false)
-  const [isPlaying, setIsPlaying] = useState(false)
-  const [isMuted, setIsMuted] = useState(true)
   const sectionRef = useRef<HTMLElement>(null)
-  const videoRef = useRef<HTMLVideoElement>(null)
   
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -28,24 +24,6 @@ export function VideoDemoSection() {
     return () => observer.disconnect()
   }, [])
 
-  const togglePlay = () => {
-    if (videoRef.current) {
-      if (isPlaying) {
-        videoRef.current.pause()
-      } else {
-        videoRef.current.play()
-      }
-      setIsPlaying(!isPlaying)
-    }
-  }
-
-  const toggleMute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !isMuted
-      setIsMuted(!isMuted)
-    }
-  }
-
   return (
     <section ref={sectionRef} id="demo-video" className="py-20 md:py-28">
       <div className="container mx-auto px-4 md:px-6">
@@ -60,58 +38,14 @@ export function VideoDemoSection() {
 
         <div className={`mx-auto max-w-5xl transition-all delay-200 duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
           <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
-            {/* Video placeholder - replace src with actual video */}
-            <div className="relative aspect-video bg-muted/50">
-              {/* Placeholder content when no video */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-primary/5 to-accent/5">
-                <div className="mb-4 rounded-full border border-border bg-card p-6 shadow-lg">
-                  <Play className="h-12 w-12 text-accent" />
-                </div>
-                <p className="text-lg font-medium text-foreground">Demo Video Coming Soon</p>
-                <p className="mt-2 text-sm text-muted-foreground">Add your video file to /public/videos/demo.mp4</p>
-              </div>
-              
-              {/* Actual video element - uncomment when video is available */}
-              {/* <video
-                ref={videoRef}
-                className="h-full w-full object-cover"
-                poster="/images/video-poster.jpg"
-                muted={isMuted}
-                onEnded={() => setIsPlaying(false)}
-              >
-                <source src="/videos/demo.mp4" type="video/mp4" />
-              </video> */}
-              
-              {/* Video controls overlay */}
-              {/* <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={togglePlay}
-                      className="h-10 w-10 rounded-full bg-white/20 text-white hover:bg-white/30"
-                    >
-                      {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={toggleMute}
-                      className="h-10 w-10 rounded-full bg-white/20 text-white hover:bg-white/30"
-                    >
-                      {isMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
-                    </Button>
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-10 w-10 rounded-full bg-white/20 text-white hover:bg-white/30"
-                  >
-                    <Maximize className="h-5 w-5" />
-                  </Button>
-                </div>
-              </div> */}
+            <div className="relative aspect-video">
+              <iframe
+                src="https://drive.google.com/file/d/1y9UMWN_L-Sxudh_yevRL9H7wk1emGXoi/preview"
+                className="h-full w-full"
+                allow="autoplay; encrypted-media"
+                allowFullScreen
+                title="Total Fire System Demo"
+              />
             </div>
           </div>
           
