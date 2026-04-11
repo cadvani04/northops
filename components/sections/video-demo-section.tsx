@@ -40,9 +40,9 @@ export function VideoDemoSection() {
           <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
             <div className="relative w-full overflow-hidden" style={{ paddingBottom: "56.25%" }}>
               <iframe
-                src="https://drive.google.com/file/d/1y9UMWN_L-Sxudh_yevRL9H7wk1emGXoi/preview"
+                src="https://www.youtube.com/embed/-PlKl5xnV4M?rel=0&modestbranding=1"
                 className="absolute inset-0 h-full w-full border-0"
-                allow="autoplay; encrypted-media"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
                 title="Total Fire System Demo"
               />
