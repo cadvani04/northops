@@ -4,10 +4,10 @@ import { ProblemSection } from "@/components/sections/problem-section"
 import { SolutionSection } from "@/components/sections/solution-section"
 import { ImpactSection } from "@/components/sections/impact-section"
 import { ProductSection } from "@/components/sections/product-section"
+import { VideoDemoSection } from "@/components/sections/video-demo-section"
 import { ImplementationSection } from "@/components/sections/implementation-section"
 import { AudienceSection } from "@/components/sections/audience-section"
 import { CtaSection } from "@/components/sections/cta-section"
-import { AudioSection } from "@/components/sections/audio-section"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 
@@ -23,7 +23,7 @@ export default function CaseStudyPage() {
           <SolutionSection />
           <ImpactSection />
           <ProductSection />
-          <AudioSection />
+          <VideoDemoSection />
           <ImplementationSection />
           <AudienceSection />
           <CtaSection />
