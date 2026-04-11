@@ -37,8 +37,8 @@ export function VideoDemoSection() {
         </div>
 
         <div className={`mx-auto max-w-5xl transition-all delay-200 duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
-          <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
-            <div className="relative w-full overflow-hidden" style={{ paddingBottom: "56.25%" }}>
+          <div className="relative mx-auto max-w-4xl overflow-hidden rounded-2xl border border-border bg-black shadow-2xl">
+            <div className="relative w-full overflow-hidden" style={{ paddingBottom: "62.5%" }}>
               <iframe
                 src="https://www.youtube.com/embed/-PlKl5xnV4M?rel=0&modestbranding=1"
                 className="absolute inset-0 h-full w-full border-0"
