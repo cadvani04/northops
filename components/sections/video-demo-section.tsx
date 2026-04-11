@@ -38,10 +38,10 @@ export function VideoDemoSection() {
 
         <div className={`mx-auto max-w-5xl transition-all delay-200 duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
           <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
-            <div className="relative aspect-video">
+            <div className="relative w-full overflow-hidden" style={{ paddingBottom: "56.25%" }}>
               <iframe
                 src="https://drive.google.com/file/d/1y9UMWN_L-Sxudh_yevRL9H7wk1emGXoi/preview"
-                className="h-full w-full"
+                className="absolute inset-0 h-full w-full border-0"
                 allow="autoplay; encrypted-media"
                 allowFullScreen
                 title="Total Fire System Demo"
