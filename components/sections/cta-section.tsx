@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Play } from "lucide-react"
+import { ArrowRight, Phone } from "lucide-react"
 
 export function CtaSection() {
   return (
@@ -7,10 +7,10 @@ export function CtaSection() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-            See how this could work for your team
+            Ready to stop losing parts and profit?
           </h2>
           <p className="mb-8 text-muted-foreground md:text-lg">
-            We build systems that fit how you already work. Let&apos;s discuss your operational challenges.
+            We&apos;ll show you exactly how Total Fire tracks every sprinkler head from warehouse to job site. 30 minutes, no pitch deck.
           </p>
 
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -22,14 +22,14 @@ export function CtaSection() {
             </Button>
             <Button variant="outline" size="lg" className="gap-2 px-8" asChild>
               <a href="https://calendly.com/advanicurran/30min" target="_blank" rel="noopener noreferrer">
-                <Play className="h-4 w-4" />
-                Request Demo
+                <Phone className="h-4 w-4" />
+                Schedule a Call
               </a>
             </Button>
           </div>
 
           <p className="mt-8 text-sm text-muted-foreground">
-            No commitment required. Just a conversation about your operations.
+            Built by someone who&apos;s seen fire protection operations break firsthand.
           </p>
         </div>
       </div>

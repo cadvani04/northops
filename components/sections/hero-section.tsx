@@ -1,12 +1,12 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Play, Package, Users, ClipboardCheck, TrendingUp, Bell, Zap, BarChart3, FileText, Truck } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+import { ArrowRight, Play, Flame, Package, Users, ClipboardCheck, Bell, Zap, BarChart3, FileText, Truck, Wrench, MapPin } from "lucide-react"
+import { useEffect, useState } from "react"
 
 export function HeroSection() {
   const [activeModule, setActiveModule] = useState(0)
-  const modules = ["Jobs", "Inventory", "Purchasing", "Analytics"]
+  const modules = ["Jobs", "Parts", "POs", "Crews"]
   
   useEffect(() => {
     const interval = setInterval(() => {
@@ -27,19 +27,16 @@ export function HeroSection() {
         <div className="mx-auto max-w-4xl text-center">
           {/* Eyebrow */}
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-medium text-accent">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-            </span>
-            Custom Operations Systems for Field Service Businesses
+            <Flame className="h-4 w-4" />
+            Operations Software for Fire Protection Contractors
           </div>
 
           <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight text-foreground md:text-5xl lg:text-6xl">
-            We build the operations layer your business is missing
+            Stop losing sprinkler heads, pipe fittings, and profit to spreadsheet chaos
           </h1>
 
           <p className="mx-auto mb-8 max-w-2xl text-pretty text-lg text-muted-foreground md:text-xl">
-            NorthOps creates custom internal systems that connect inventory, jobs, purchasing, and field teams into one platform - built specifically for how your company operates.
+            NorthOps builds custom operations systems for fire protection contractors. Track every sprinkler head, valve, and fitting from warehouse to job site. Know who pulled what, when, and for which job.
           </p>
 
           <div className="mb-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -57,7 +54,7 @@ export function HeroSection() {
             </Button>
           </div>
 
-          {/* Value props */}
+          {/* Value props - Fire Protection Specific */}
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="group rounded-xl border border-border bg-card/80 p-4 backdrop-blur-sm transition-all hover:border-accent/50 hover:shadow-lg">
               <div className="mb-2 flex items-center justify-center">
@@ -65,7 +62,7 @@ export function HeroSection() {
                   <Package className="h-5 w-5 text-accent" />
                 </div>
               </div>
-              <p className="text-sm font-medium text-foreground">Inventory tied to every job</p>
+              <p className="text-sm font-medium text-foreground">Every part tied to a job number</p>
             </div>
             <div className="group rounded-xl border border-border bg-card/80 p-4 backdrop-blur-sm transition-all hover:border-accent/50 hover:shadow-lg">
               <div className="mb-2 flex items-center justify-center">
@@ -73,20 +70,20 @@ export function HeroSection() {
                   <ClipboardCheck className="h-5 w-5 text-accent" />
                 </div>
               </div>
-              <p className="text-sm font-medium text-foreground">Complete audit trail</p>
+              <p className="text-sm font-medium text-foreground">Full audit trail for inspections</p>
             </div>
             <div className="group rounded-xl border border-border bg-card/80 p-4 backdrop-blur-sm transition-all hover:border-accent/50 hover:shadow-lg">
               <div className="mb-2 flex items-center justify-center">
                 <div className="rounded-lg bg-accent/10 p-2">
-                  <Users className="h-5 w-5 text-accent" />
+                  <Wrench className="h-5 w-5 text-accent" />
                 </div>
               </div>
-              <p className="text-sm font-medium text-foreground">Built for your workflow</p>
+              <p className="text-sm font-medium text-foreground">Built for fire protection workflows</p>
             </div>
           </div>
         </div>
 
-        {/* Premium Dashboard Preview */}
+        {/* Fire Protection Dashboard Preview */}
         <div className="relative mx-auto mt-16 max-w-6xl">
           <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
             {/* Browser chrome */}
@@ -128,10 +125,11 @@ export function HeroSection() {
                     <span className="text-xs font-medium text-foreground">Dashboard</span>
                   </div>
                   {[
-                    { icon: ClipboardCheck, label: "Jobs" },
-                    { icon: Package, label: "Inventory" },
-                    { icon: Truck, label: "Purchasing" },
-                    { icon: Users, label: "Teams" },
+                    { icon: ClipboardCheck, label: "Active Jobs" },
+                    { icon: Package, label: "Parts Inventory" },
+                    { icon: Truck, label: "Purchase Orders" },
+                    { icon: Users, label: "Field Crews" },
+                    { icon: MapPin, label: "Job Sites" },
                     { icon: FileText, label: "Reports" },
                   ].map((item, i) => (
                     <div key={i} className="flex items-center gap-2 rounded-lg px-3 py-2 text-muted-foreground transition-colors hover:bg-muted/50">
@@ -143,13 +141,13 @@ export function HeroSection() {
                 
                 {/* Main content */}
                 <div className="space-y-4 md:col-span-3">
-                  {/* Stats row */}
+                  {/* Stats row - Fire Protection Specific */}
                   <div className="grid gap-3 sm:grid-cols-4">
                     {[
-                      { label: "Active Jobs", value: "24", change: "+3 today", icon: ClipboardCheck, color: "text-emerald-500" },
-                      { label: "Inventory Items", value: "1,847", change: "98% stocked", icon: Package, color: "text-sky-500" },
-                      { label: "Pending POs", value: "8", change: "2 arriving", icon: Truck, color: "text-amber-500" },
-                      { label: "Team Online", value: "12", change: "3 in field", icon: Users, color: "text-violet-500" },
+                      { label: "Active Jobs", value: "18", change: "6 this week", icon: ClipboardCheck, color: "text-emerald-500" },
+                      { label: "Sprinkler Heads", value: "2,847", change: "142 allocated", icon: Package, color: "text-sky-500" },
+                      { label: "Pending POs", value: "5", change: "Viking, Victaulic", icon: Truck, color: "text-amber-500" },
+                      { label: "Crews Out", value: "4", change: "12 techs active", icon: Users, color: "text-violet-500" },
                     ].map((stat, i) => (
                       <div key={i} className="group rounded-xl border border-border bg-card p-3 transition-all hover:border-accent/30 hover:shadow-md">
                         <div className="flex items-center justify-between">
@@ -162,23 +160,23 @@ export function HeroSection() {
                     ))}
                   </div>
                   
-                  {/* Activity & Charts */}
+                  {/* Activity & Jobs */}
                   <div className="grid gap-4 md:grid-cols-2">
-                    {/* Recent Activity */}
+                    {/* Recent Activity - Fire Protection Specific */}
                     <div className="rounded-xl border border-border bg-card p-4">
                       <div className="mb-3 flex items-center justify-between">
-                        <span className="text-sm font-medium text-foreground">Live Activity</span>
+                        <span className="text-sm font-medium text-foreground">Parts Activity</span>
                         <span className="flex items-center gap-1 text-xs text-emerald-500">
                           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-                          Real-time
+                          Live
                         </span>
                       </div>
                       <div className="space-y-2">
                         {[
-                          { user: "Mike R.", action: "Pulled 4x Sprinkler Heads", job: "#1042", time: "Just now", color: "border-l-emerald-500" },
-                          { user: "Sarah K.", action: "Updated job notes", job: "#1039", time: "2m ago", color: "border-l-sky-500" },
-                          { user: "System", action: "Low stock alert: Fire Valves", job: "", time: "5m ago", color: "border-l-amber-500" },
-                          { user: "Admin", action: "PO #892 marked received", job: "", time: "12m ago", color: "border-l-violet-500" },
+                          { user: "Mike R.", action: "Pulled 24x 1/2\" Sprinkler Heads", job: "Hillside Learning Center", time: "Just now", color: "border-l-emerald-500" },
+                          { user: "Sarah K.", action: "Pulled 8x 2\" Victaulic Couplings", job: "Apex Manufacturing", time: "12m ago", color: "border-l-sky-500" },
+                          { user: "System", action: "Low stock: 1\" Viking Valves (4 left)", job: "", time: "25m ago", color: "border-l-amber-500" },
+                          { user: "John D.", action: "Returned 6x unused pipe fittings", job: "Cedar Medical", time: "1h ago", color: "border-l-violet-500" },
                         ].map((activity, i) => (
                           <div key={i} className={`rounded-lg border-l-2 bg-muted/30 p-2 ${activity.color}`}>
                             <div className="flex items-center justify-between">
@@ -193,35 +191,29 @@ export function HeroSection() {
                       </div>
                     </div>
                     
-                    {/* Chart placeholder */}
+                    {/* Active Jobs */}
                     <div className="rounded-xl border border-border bg-card p-4">
                       <div className="mb-3 flex items-center justify-between">
-                        <span className="text-sm font-medium text-foreground">Job Completion Rate</span>
-                        <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-600">+12%</span>
+                        <span className="text-sm font-medium text-foreground">Active Jobs</span>
+                        <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-600">18 Active</span>
                       </div>
-                      <div className="flex h-32 items-end justify-between gap-2">
-                        {[65, 45, 78, 52, 88, 73, 95].map((height, i) => (
-                          <div key={i} className="relative flex-1">
-                            <div 
-                              className="w-full rounded-t-sm bg-accent/20 transition-all hover:bg-accent/40"
-                              style={{ height: `${height}%` }}
-                            >
-                              <div 
-                                className="absolute bottom-0 w-full rounded-t-sm bg-accent transition-all"
-                                style={{ height: `${height * 0.7}%` }}
-                              />
+                      <div className="space-y-2">
+                        {[
+                          { name: "Hillside Learning Center", type: "New Install - Wet System", progress: 67, parts: "142/212" },
+                          { name: "Apex Manufacturing", type: "Retrofit - Dry System", progress: 34, parts: "89/260" },
+                          { name: "Cedar Medical Center", type: "Inspection & Repair", progress: 90, parts: "12/12" },
+                        ].map((job, i) => (
+                          <div key={i} className="rounded-lg bg-muted/30 p-2">
+                            <div className="flex items-center justify-between">
+                              <span className="text-xs font-medium text-foreground">{job.name}</span>
+                              <span className="text-xs text-muted-foreground">{job.parts} parts</span>
+                            </div>
+                            <p className="mt-0.5 text-xs text-muted-foreground">{job.type}</p>
+                            <div className="mt-2 h-1.5 w-full rounded-full bg-muted">
+                              <div className="h-1.5 rounded-full bg-accent" style={{ width: `${job.progress}%` }} />
                             </div>
                           </div>
                         ))}
-                      </div>
-                      <div className="mt-2 flex justify-between text-xs text-muted-foreground">
-                        <span>Mon</span>
-                        <span>Tue</span>
-                        <span>Wed</span>
-                        <span>Thu</span>
-                        <span>Fri</span>
-                        <span>Sat</span>
-                        <span>Sun</span>
                       </div>
                     </div>
                   </div>
@@ -230,17 +222,17 @@ export function HeroSection() {
             </div>
           </div>
           
-          {/* Floating notifications */}
+          {/* Floating notifications - Fire Protection Specific */}
           <div className="absolute -right-2 top-24 hidden animate-pulse rounded-lg border border-border bg-card p-3 shadow-lg lg:block">
             <div className="flex items-center gap-2">
               <Bell className="h-4 w-4 text-amber-500" />
-              <span className="text-xs text-foreground">Low stock: Fire Valves</span>
+              <span className="text-xs text-foreground">Low stock: Viking Valves</span>
             </div>
           </div>
           <div className="absolute -left-2 bottom-32 hidden rounded-lg border border-border bg-card p-3 shadow-lg lg:block">
             <div className="flex items-center gap-2">
               <Zap className="h-4 w-4 text-emerald-500" />
-              <span className="text-xs text-foreground">Job #1042 completed</span>
+              <span className="text-xs text-foreground">PO #892 from Victaulic arrived</span>
             </div>
           </div>
         </div>

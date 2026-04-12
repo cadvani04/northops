@@ -4,32 +4,32 @@ import { Package, FileText, History, ShoppingCart, MessageSquare } from "lucide-
 
 const screens = [
   {
-    title: "Inventory",
-    description: "Real-time stock levels with job allocations",
+    title: "Parts Inventory",
+    description: "Sprinkler heads, valves, fittings - all tracked by job",
     icon: Package,
     color: "bg-blue-500/10 text-blue-600",
   },
   {
-    title: "Job Tracking",
-    description: "Complete job info, materials, and status",
+    title: "Job Dashboard",
+    description: "Wet systems, dry systems, inspections - full visibility",
     icon: FileText,
     color: "bg-emerald-500/10 text-emerald-600",
   },
   {
     title: "Audit Log",
-    description: "Full activity history with timestamps",
+    description: "Who pulled what, when, for which job",
     icon: History,
     color: "bg-amber-500/10 text-amber-600",
   },
   {
-    title: "Purchasing",
-    description: "PO tracking from quote to receipt",
+    title: "Purchase Orders",
+    description: "Viking, Victaulic, and vendor tracking",
     icon: ShoppingCart,
     color: "bg-purple-500/10 text-purple-600",
   },
   {
-    title: "Notes",
-    description: "Threaded discussions tied to jobs",
+    title: "Job Notes",
+    description: "Site notes, photos, and change orders",
     icon: MessageSquare,
     color: "bg-rose-500/10 text-rose-600",
   },
@@ -44,7 +44,7 @@ export function ProductSection() {
             Inside the system
           </h2>
           <p className="mb-12 text-muted-foreground md:text-lg">
-            Purpose-built interfaces for every operational need
+            Built specifically for fire protection operations
           </p>
         </div>
 

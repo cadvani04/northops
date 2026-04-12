@@ -1,45 +1,45 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { TrendingDown, Users, Zap, Search, BarChart3 } from "lucide-react"
+import { TrendingDown, Users, Clock, Package, FileCheck } from "lucide-react"
 
 const outcomes = [
   {
     icon: TrendingDown,
     title: "Fewer job delays",
-    description: "Parts allocated before crews arrive on site",
+    description: "Parts allocated before crews arrive on site. No more waiting on missing fittings.",
     color: "from-emerald-500 to-teal-500",
     bgColor: "bg-emerald-500/10",
     iconColor: "text-emerald-500"
   },
   {
-    icon: Users,
-    title: "Clear accountability",
-    description: "Know exactly who did what and when",
+    icon: Package,
+    title: "Stop losing inventory",
+    description: "Every sprinkler head, valve, and coupling tracked. End of month counts finally match.",
     color: "from-sky-500 to-cyan-500",
     bgColor: "bg-sky-500/10",
     iconColor: "text-sky-500"
   },
   {
-    icon: Zap,
-    title: "Faster coordination",
-    description: "Real-time updates replace phone tag",
+    icon: Users,
+    title: "Know who pulled what",
+    description: "Full audit trail for every part movement. No more finger pointing or inventory mysteries.",
     color: "from-amber-500 to-orange-500",
     bgColor: "bg-amber-500/10",
     iconColor: "text-amber-500"
   },
   {
-    icon: Search,
-    title: "Less manual tracking",
-    description: "Automated workflows do the heavy lifting",
+    icon: Clock,
+    title: "Reorder before you run out",
+    description: "Low stock alerts mean you order from Viking and Victaulic before it's a crisis.",
     color: "from-violet-500 to-purple-500",
     bgColor: "bg-violet-500/10",
     iconColor: "text-violet-500"
   },
   {
-    icon: BarChart3,
-    title: "Full visibility",
-    description: "Dashboards answer questions instantly",
+    icon: FileCheck,
+    title: "Inspection-ready records",
+    description: "Documentation tied to every job. Pull reports in seconds, not hours.",
     color: "from-rose-500 to-pink-500",
     bgColor: "bg-rose-500/10",
     iconColor: "text-rose-500"
@@ -73,10 +73,10 @@ export function ImpactSection() {
       <div className="container mx-auto px-4 md:px-6">
         <div className={`mx-auto max-w-3xl text-center transition-all duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
           <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-            Operational impact
+            What changes when your ops are dialed in
           </h2>
           <p className="mb-12 text-muted-foreground md:text-lg">
-            Real improvements teams notice on day one
+            Total Fire saw these results within the first month
           </p>
         </div>
 
