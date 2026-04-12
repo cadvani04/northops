@@ -1,12 +1,12 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Play, Flame, Package, Users, ClipboardCheck, Bell, Zap, BarChart3, FileText, Truck, Wrench, MapPin } from "lucide-react"
+import { ArrowRight, Play, FileSpreadsheet, Package, ClipboardCheck, Bell, BarChart3, FileText, Truck, Users, AlertTriangle } from "lucide-react"
 import { useEffect, useState } from "react"
 
 export function HeroSection() {
   const [activeModule, setActiveModule] = useState(0)
-  const modules = ["Jobs", "Parts", "POs", "Crews"]
+  const modules = ["Inventory", "Jobs", "POs", "Logs"]
   
   useEffect(() => {
     const interval = setInterval(() => {
@@ -27,16 +27,16 @@ export function HeroSection() {
         <div className="mx-auto max-w-4xl text-center">
           {/* Eyebrow */}
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-medium text-accent">
-            <Flame className="h-4 w-4" />
-            Operations Software for Fire Protection Contractors
+            <FileSpreadsheet className="h-4 w-4" />
+            For Purchasing Managers Tired of Spreadsheet Hell
           </div>
 
           <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight text-foreground md:text-5xl lg:text-6xl">
-            Stop losing sprinkler heads, pipe fittings, and profit to spreadsheet chaos
+            Your inventory list is getting passed around the shop. Then it disappears. Then boom.
           </h1>
 
           <p className="mx-auto mb-8 max-w-2xl text-pretty text-lg text-muted-foreground md:text-xl">
-            NorthOps builds custom operations systems for fire protection contractors. Track every sprinkler head, valve, and fitting from warehouse to job site. Know who pulled what, when, and for which job.
+            Parts pulled without logging. Lists scribbled on paper. Nobody knows what&apos;s actually in the warehouse. You&apos;re ordering duplicates of what you already have - or running out of what you need mid-job.
           </p>
 
           <div className="mb-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -54,7 +54,7 @@ export function HeroSection() {
             </Button>
           </div>
 
-          {/* Value props - Fire Protection Specific */}
+          {/* Value props - Purchasing Manager Specific */}
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="group rounded-xl border border-border bg-card/80 p-4 backdrop-blur-sm transition-all hover:border-accent/50 hover:shadow-lg">
               <div className="mb-2 flex items-center justify-center">
@@ -62,7 +62,7 @@ export function HeroSection() {
                   <Package className="h-5 w-5 text-accent" />
                 </div>
               </div>
-              <p className="text-sm font-medium text-foreground">Every part tied to a job number</p>
+              <p className="text-sm font-medium text-foreground">Know exactly what&apos;s in stock - right now</p>
             </div>
             <div className="group rounded-xl border border-border bg-card/80 p-4 backdrop-blur-sm transition-all hover:border-accent/50 hover:shadow-lg">
               <div className="mb-2 flex items-center justify-center">
@@ -70,20 +70,20 @@ export function HeroSection() {
                   <ClipboardCheck className="h-5 w-5 text-accent" />
                 </div>
               </div>
-              <p className="text-sm font-medium text-foreground">Full audit trail for inspections</p>
+              <p className="text-sm font-medium text-foreground">Every pull logged automatically</p>
             </div>
             <div className="group rounded-xl border border-border bg-card/80 p-4 backdrop-blur-sm transition-all hover:border-accent/50 hover:shadow-lg">
               <div className="mb-2 flex items-center justify-center">
                 <div className="rounded-lg bg-accent/10 p-2">
-                  <Wrench className="h-5 w-5 text-accent" />
+                  <Bell className="h-5 w-5 text-accent" />
                 </div>
               </div>
-              <p className="text-sm font-medium text-foreground">Built for fire protection workflows</p>
+              <p className="text-sm font-medium text-foreground">Alerts before you run out</p>
             </div>
           </div>
         </div>
 
-        {/* Fire Protection Dashboard Preview */}
+        {/* Dashboard Preview - Purchasing Manager View */}
         <div className="relative mx-auto mt-16 max-w-6xl">
           <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
             {/* Browser chrome */}
@@ -95,7 +95,7 @@ export function HeroSection() {
                   <div className="h-3 w-3 rounded-full bg-green-400" />
                 </div>
                 <div className="hidden rounded-md bg-background/80 px-3 py-1 text-xs text-muted-foreground sm:block">
-                  ops.totalfire.com/dashboard
+                  ops.totalfire.com/inventory
                 </div>
               </div>
               <div className="flex items-center gap-2">
@@ -121,16 +121,16 @@ export function HeroSection() {
                 {/* Sidebar */}
                 <div className="hidden space-y-2 rounded-xl border border-border bg-card p-3 md:block">
                   <div className="flex items-center gap-2 rounded-lg bg-accent/10 px-3 py-2">
-                    <BarChart3 className="h-4 w-4 text-accent" />
-                    <span className="text-xs font-medium text-foreground">Dashboard</span>
+                    <Package className="h-4 w-4 text-accent" />
+                    <span className="text-xs font-medium text-foreground">Inventory</span>
                   </div>
                   {[
                     { icon: ClipboardCheck, label: "Active Jobs" },
-                    { icon: Package, label: "Parts Inventory" },
                     { icon: Truck, label: "Purchase Orders" },
-                    { icon: Users, label: "Field Crews" },
-                    { icon: MapPin, label: "Job Sites" },
-                    { icon: FileText, label: "Reports" },
+                    { icon: FileText, label: "Pull History" },
+                    { icon: Users, label: "Who Pulled What" },
+                    { icon: Bell, label: "Low Stock Alerts" },
+                    { icon: BarChart3, label: "Reports" },
                   ].map((item, i) => (
                     <div key={i} className="flex items-center gap-2 rounded-lg px-3 py-2 text-muted-foreground transition-colors hover:bg-muted/50">
                       <item.icon className="h-4 w-4" />
@@ -141,13 +141,13 @@ export function HeroSection() {
                 
                 {/* Main content */}
                 <div className="space-y-4 md:col-span-3">
-                  {/* Stats row - Fire Protection Specific */}
+                  {/* Stats row - Inventory Focused */}
                   <div className="grid gap-3 sm:grid-cols-4">
                     {[
-                      { label: "Active Jobs", value: "18", change: "6 this week", icon: ClipboardCheck, color: "text-emerald-500" },
-                      { label: "Sprinkler Heads", value: "2,847", change: "142 allocated", icon: Package, color: "text-sky-500" },
-                      { label: "Pending POs", value: "5", change: "Viking, Victaulic", icon: Truck, color: "text-amber-500" },
-                      { label: "Crews Out", value: "4", change: "12 techs active", icon: Users, color: "text-violet-500" },
+                      { label: "Total Parts", value: "2,847", change: "Across 142 SKUs", icon: Package, color: "text-sky-500" },
+                      { label: "Allocated", value: "486", change: "To active jobs", icon: ClipboardCheck, color: "text-emerald-500" },
+                      { label: "Low Stock Items", value: "3", change: "Need reorder", icon: AlertTriangle, color: "text-amber-500" },
+                      { label: "Pending POs", value: "5", change: "$12,400 incoming", icon: Truck, color: "text-violet-500" },
                     ].map((stat, i) => (
                       <div key={i} className="group rounded-xl border border-border bg-card p-3 transition-all hover:border-accent/30 hover:shadow-md">
                         <div className="flex items-center justify-between">
@@ -160,12 +160,12 @@ export function HeroSection() {
                     ))}
                   </div>
                   
-                  {/* Activity & Jobs */}
+                  {/* Activity & Inventory */}
                   <div className="grid gap-4 md:grid-cols-2">
-                    {/* Recent Activity - Fire Protection Specific */}
+                    {/* Pull Activity Log */}
                     <div className="rounded-xl border border-border bg-card p-4">
                       <div className="mb-3 flex items-center justify-between">
-                        <span className="text-sm font-medium text-foreground">Parts Activity</span>
+                        <span className="text-sm font-medium text-foreground">Who Pulled What</span>
                         <span className="flex items-center gap-1 text-xs text-emerald-500">
                           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
                           Live
@@ -173,10 +173,10 @@ export function HeroSection() {
                       </div>
                       <div className="space-y-2">
                         {[
-                          { user: "Mike R.", action: "Pulled 24x 1/2\" Sprinkler Heads", job: "Hillside Learning Center", time: "Just now", color: "border-l-emerald-500" },
-                          { user: "Sarah K.", action: "Pulled 8x 2\" Victaulic Couplings", job: "Apex Manufacturing", time: "12m ago", color: "border-l-sky-500" },
-                          { user: "System", action: "Low stock: 1\" Viking Valves (4 left)", job: "", time: "25m ago", color: "border-l-amber-500" },
-                          { user: "John D.", action: "Returned 6x unused pipe fittings", job: "Cedar Medical", time: "1h ago", color: "border-l-violet-500" },
+                          { user: "Mike R.", action: "Pulled 24x 1/2\" sprinkler heads", job: "Job #1042", time: "Just now", color: "border-l-emerald-500" },
+                          { user: "Sarah K.", action: "Pulled 8x 2\" Victaulic couplings", job: "Job #1039", time: "12m ago", color: "border-l-sky-500" },
+                          { user: "System", action: "Low stock alert: 1\" valves (4 left)", job: "", time: "25m ago", color: "border-l-amber-500" },
+                          { user: "John D.", action: "Returned 6x unused fittings", job: "Job #1038", time: "1h ago", color: "border-l-violet-500" },
                         ].map((activity, i) => (
                           <div key={i} className={`rounded-lg border-l-2 bg-muted/30 p-2 ${activity.color}`}>
                             <div className="flex items-center justify-between">
@@ -191,26 +191,33 @@ export function HeroSection() {
                       </div>
                     </div>
                     
-                    {/* Active Jobs */}
+                    {/* Current Inventory */}
                     <div className="rounded-xl border border-border bg-card p-4">
                       <div className="mb-3 flex items-center justify-between">
-                        <span className="text-sm font-medium text-foreground">Active Jobs</span>
-                        <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-600">18 Active</span>
+                        <span className="text-sm font-medium text-foreground">Inventory Snapshot</span>
+                        <span className="rounded-full bg-sky-500/10 px-2 py-0.5 text-xs font-medium text-sky-600">142 SKUs</span>
                       </div>
                       <div className="space-y-2">
                         {[
-                          { name: "Hillside Learning Center", type: "New Install - Wet System", progress: 67, parts: "142/212" },
-                          { name: "Apex Manufacturing", type: "Retrofit - Dry System", progress: 34, parts: "89/260" },
-                          { name: "Cedar Medical Center", type: "Inspection & Repair", progress: 90, parts: "12/12" },
-                        ].map((job, i) => (
+                          { name: "1/2\" Sprinkler Heads", stock: 847, allocated: 142, status: "good" },
+                          { name: "2\" Victaulic Couplings", stock: 124, allocated: 32, status: "good" },
+                          { name: "1\" Viking Valves", stock: 4, allocated: 2, status: "low" },
+                          { name: "Pipe Hangers (assorted)", stock: 312, allocated: 86, status: "good" },
+                        ].map((item, i) => (
                           <div key={i} className="rounded-lg bg-muted/30 p-2">
                             <div className="flex items-center justify-between">
-                              <span className="text-xs font-medium text-foreground">{job.name}</span>
-                              <span className="text-xs text-muted-foreground">{job.parts} parts</span>
+                              <span className="text-xs font-medium text-foreground">{item.name}</span>
+                              <span className={`rounded-full px-2 py-0.5 text-xs ${
+                                item.status === "low" 
+                                  ? "bg-amber-100 text-amber-600" 
+                                  : "bg-emerald-100 text-emerald-600"
+                              }`}>
+                                {item.stock} in stock
+                              </span>
                             </div>
-                            <p className="mt-0.5 text-xs text-muted-foreground">{job.type}</p>
-                            <div className="mt-2 h-1.5 w-full rounded-full bg-muted">
-                              <div className="h-1.5 rounded-full bg-accent" style={{ width: `${job.progress}%` }} />
+                            <div className="mt-1 flex items-center justify-between">
+                              <span className="text-xs text-muted-foreground">{item.allocated} allocated to jobs</span>
+                              <span className="text-xs text-muted-foreground">{item.stock - item.allocated} available</span>
                             </div>
                           </div>
                         ))}
@@ -222,17 +229,17 @@ export function HeroSection() {
             </div>
           </div>
           
-          {/* Floating notifications - Fire Protection Specific */}
-          <div className="absolute -right-2 top-24 hidden animate-pulse rounded-lg border border-border bg-card p-3 shadow-lg lg:block">
+          {/* Floating notifications - Purchasing Manager Specific */}
+          <div className="absolute -right-2 top-24 hidden animate-pulse rounded-lg border border-amber-200 bg-amber-50 p-3 shadow-lg lg:block">
             <div className="flex items-center gap-2">
-              <Bell className="h-4 w-4 text-amber-500" />
-              <span className="text-xs text-foreground">Low stock: Viking Valves</span>
+              <AlertTriangle className="h-4 w-4 text-amber-500" />
+              <span className="text-xs text-amber-700">Low stock: 1&quot; Valves (4 left)</span>
             </div>
           </div>
-          <div className="absolute -left-2 bottom-32 hidden rounded-lg border border-border bg-card p-3 shadow-lg lg:block">
+          <div className="absolute -left-2 bottom-32 hidden rounded-lg border border-emerald-200 bg-emerald-50 p-3 shadow-lg lg:block">
             <div className="flex items-center gap-2">
-              <Zap className="h-4 w-4 text-emerald-500" />
-              <span className="text-xs text-foreground">PO #892 from Victaulic arrived</span>
+              <Truck className="h-4 w-4 text-emerald-500" />
+              <span className="text-xs text-emerald-700">PO #892 arrived - 48 items received</span>
             </div>
           </div>
         </div>

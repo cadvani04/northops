@@ -1,22 +1,27 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Package, Eye, Clock, FileX, Truck } from "lucide-react"
+import { FileX, Eye, Calculator, ShoppingCart, Clock } from "lucide-react"
 
 const problems = [
   {
-    icon: Package,
-    title: "Sprinkler heads vanish from inventory",
-    description: "Parts get pulled but never logged. End of month counts never match. You're buying duplicates of what you already have.",
+    icon: FileX,
+    title: "The list gets lost",
+    description: "Printed inventory gets passed around. Someone takes it home. Someone spills coffee on it. By Friday, it's gone.",
     visual: (
       <div className="relative h-full w-full">
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="grid grid-cols-3 gap-2">
-            {[...Array(9)].map((_, i) => (
-              <div key={i} className={`h-8 w-8 rounded transition-all ${i === 4 || i === 7 ? 'border-2 border-dashed border-red-300 bg-red-50' : 'bg-red-100'}`}>
-                {(i === 4 || i === 7) && <span className="flex h-full items-center justify-center text-xs text-red-400">?</span>}
-              </div>
-            ))}
+          <div className="relative">
+            <div className="absolute -right-2 -top-1 rotate-12 rounded border border-gray-200 bg-white p-2 opacity-40 shadow-sm">
+              <div className="h-8 w-12 bg-gray-100" />
+            </div>
+            <div className="absolute -left-3 top-2 -rotate-6 rounded border border-gray-200 bg-white p-2 opacity-60 shadow-sm">
+              <div className="h-8 w-12 bg-gray-100" />
+            </div>
+            <div className="relative rounded border-2 border-dashed border-red-300 bg-red-50 p-3">
+              <FileX className="h-8 w-8 text-red-400" />
+              <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-red-100 px-2 py-0.5 text-xs text-red-600">Where is it?</span>
+            </div>
           </div>
         </div>
       </div>
@@ -24,72 +29,78 @@ const problems = [
   },
   {
     icon: Eye,
-    title: "No idea who pulled what",
-    description: "Tech says he didn't take it. Warehouse says it was there yesterday. No audit trail means no accountability.",
+    title: "Parts pulled without logging",
+    description: "Guy grabs sprinkler heads on the way out. Never writes it down. You don't find out until the job needs more.",
     visual: (
       <div className="relative h-full w-full">
         <div className="flex h-full flex-col items-center justify-center gap-1">
-          {["Mike R.", "Sarah K.", "???", "John D."].map((name, i) => (
-            <div key={i} className="flex items-center gap-2">
-              <div className={`h-3 w-3 rounded-full ${i === 2 ? 'bg-red-300' : 'bg-muted'}`} />
-              <div className={`text-xs ${i === 2 ? 'font-medium text-red-500' : 'text-muted-foreground'}`}>{name}</div>
-              <div className={`h-2 w-12 rounded ${i === 2 ? 'bg-red-200' : 'bg-muted'}`} />
+          <div className="grid grid-cols-4 gap-1">
+            {[...Array(12)].map((_, i) => (
+              <div key={i} className={`h-4 w-4 rounded ${
+                i === 3 || i === 7 || i === 10 ? 'border-2 border-dashed border-red-300 bg-transparent' : 'bg-muted'
+              }`} />
+            ))}
+          </div>
+          <span className="mt-2 text-xs text-red-500">3 missing - no record</span>
+        </div>
+      </div>
+    )
+  },
+  {
+    icon: Calculator,
+    title: "Counts never match",
+    description: "End of month inventory count: 847. System says 892. Shelf has 814. Nobody knows what's real.",
+    visual: (
+      <div className="relative h-full w-full">
+        <div className="flex h-full flex-col items-center justify-center gap-2">
+          <div className="flex items-center gap-2 rounded bg-muted/50 px-2 py-1">
+            <span className="text-xs text-muted-foreground">List says:</span>
+            <span className="text-xs font-bold">892</span>
+          </div>
+          <div className="flex items-center gap-2 rounded bg-amber-50 px-2 py-1">
+            <span className="text-xs text-muted-foreground">Shelf has:</span>
+            <span className="text-xs font-bold text-amber-600">814</span>
+          </div>
+          <div className="text-lg font-bold text-red-500">= ?</div>
+        </div>
+      </div>
+    )
+  },
+  {
+    icon: ShoppingCart,
+    title: "Ordering duplicates",
+    description: "You order 50 couplings. Turns out there were 40 in the back nobody knew about. Money wasted.",
+    visual: (
+      <div className="relative h-full w-full">
+        <div className="flex h-full items-center justify-center">
+          <div className="relative">
+            <div className="rounded border border-amber-200 bg-amber-50 p-2">
+              <div className="flex items-center gap-2">
+                <ShoppingCart className="h-5 w-5 text-amber-500" />
+                <span className="text-xs font-medium text-amber-700">+50 ordered</span>
+              </div>
             </div>
-          ))}
+            <div className="absolute -bottom-2 -right-2 rounded bg-red-100 px-2 py-0.5 text-xs text-red-600">
+              Already had 40
+            </div>
+          </div>
         </div>
       </div>
     )
   },
   {
     icon: Clock,
-    title: "Crews waiting on missing fittings",
-    description: "Tech arrives on site. Needs 2\" Victaulic couplings. Nobody ordered them. Job gets pushed. Client gets angry.",
+    title: "Jobs wait on missing parts",
+    description: "Crew shows up, needs fittings. Fittings aren't there. Nobody ordered them because the list was wrong.",
     visual: (
       <div className="relative h-full w-full">
         <div className="flex h-full items-center justify-center">
           <div className="relative">
-            <div className="h-20 w-20 rounded-full border-4 border-amber-200 bg-amber-50" />
+            <div className="h-16 w-16 rounded-full border-4 border-red-200 bg-red-50" />
             <div className="absolute inset-0 flex items-center justify-center">
-              <Clock className="h-8 w-8 text-amber-500" />
+              <Clock className="h-6 w-6 text-red-500" />
             </div>
-            <div className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white">!</div>
-          </div>
-        </div>
-      </div>
-    )
-  },
-  {
-    icon: FileX,
-    title: "POs lost in email threads",
-    description: "Did Viking ship that order? When does Victaulic arrive? Nobody knows because it's buried in someone's inbox.",
-    visual: (
-      <div className="relative h-full w-full">
-        <div className="flex h-full items-center justify-center">
-          <div className="relative">
-            <div className="h-16 w-24 rounded-lg border-2 border-dashed border-muted bg-muted/30" />
-            <div className="absolute -bottom-2 -right-2 h-12 w-16 rotate-12 rounded-lg border-2 border-red-300 bg-red-50">
-              <FileX className="mx-auto mt-2 h-6 w-6 text-red-400" />
-            </div>
-          </div>
-        </div>
-      </div>
-    )
-  },
-  {
-    icon: Truck,
-    title: "Vendors and job costs disconnected",
-    description: "Parts show up but you can't tie them to jobs. Margins are a mystery until it's too late.",
-    visual: (
-      <div className="relative h-full w-full">
-        <div className="flex h-full items-center justify-center gap-4">
-          <div className="flex flex-col items-center gap-1">
-            <Truck className="h-6 w-6 text-muted-foreground" />
-            <div className="h-1 w-8 rounded bg-orange-300" />
-          </div>
-          <div className="text-2xl text-muted-foreground">?</div>
-          <div className="flex flex-col items-center gap-1">
-            <Package className="h-6 w-6 text-muted-foreground" />
-            <div className="h-1 w-8 rounded bg-orange-300" />
+            <div className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white">!</div>
           </div>
         </div>
       </div>
@@ -124,10 +135,10 @@ export function ProblemSection() {
       <div className="container mx-auto px-4 md:px-6">
         <div className={`mx-auto max-w-3xl text-center transition-all duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
           <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-            Sound familiar?
+            This is what&apos;s actually happening
           </h2>
           <p className="mb-12 text-muted-foreground md:text-lg">
-            Every fire protection contractor we talk to has these same problems
+            Every purchasing manager we talk to has the same story
           </p>
         </div>
 

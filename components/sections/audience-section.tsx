@@ -1,21 +1,21 @@
-import { Flame, Building2, Wrench, HardHat } from "lucide-react"
+import { ShoppingCart, Package, Warehouse, ClipboardList } from "lucide-react"
 
 const audiences = [
   {
-    icon: Flame,
-    label: "Fire sprinkler contractors"
+    icon: ShoppingCart,
+    label: "Purchasing Managers"
   },
   {
-    icon: Building2,
-    label: "Commercial fire protection"
+    icon: Package,
+    label: "Inventory Coordinators"
   },
   {
-    icon: Wrench,
-    label: "Sprinkler service companies"
+    icon: Warehouse,
+    label: "Warehouse Supervisors"
   },
   {
-    icon: HardHat,
-    label: "Multi-crew operations"
+    icon: ClipboardList,
+    label: "Operations Managers"
   }
 ]
 
@@ -25,10 +25,10 @@ export function AudienceSection() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-            Built for fire protection contractors
+            Built for the people who actually manage inventory
           </h2>
           <p className="mb-12 text-lg text-muted-foreground md:text-xl">
-            If you install, service, or inspect fire sprinkler systems and you&apos;re tired of spreadsheet chaos, this is for you.
+            If you&apos;re tired of chasing paper lists, reconciling impossible counts, and answering &quot;where did those parts go?&quot; - this is for you.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
